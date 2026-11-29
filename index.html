@@ -755,7 +755,10 @@
     </div>
 
     <script>
-        document.getElementById('yr').textContent = new Date().getFullYear();
+        const yrEl = document.getElementById('yr');
+        if (yrEl) {
+            yrEl.textContent = new Date().getFullYear();
+        }
 
         const categoryGalleries = {
             sprays: {
@@ -872,7 +875,13 @@
                 const img = document.createElement('img');
                 img.src = item.src;
                 img.alt = item.label;
-                img.loading = 'lazy';
+                img.onerror = function () {
+                    this.style.display = 'none';
+                    const errNote = document.createElement('div');
+                    errNote.style.cssText = 'padding: 24px 10px; text-align: center; font-size: 0.7rem; color: #F472B6;';
+                    errNote.textContent = 'Check path: ' + item.src;
+                    div.insertBefore(errNote, caption);
+                };
 
                 const caption = document.createElement('span');
                 caption.textContent = item.label;
