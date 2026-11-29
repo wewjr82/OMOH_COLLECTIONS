@@ -197,8 +197,10 @@
         .card-price { font-size: 1.4rem; font-weight: 700; color: #fff; }
         .card h3 { font-size: 1.35rem; color: #fff; margin-bottom: 6px; }
         .card p { font-size: 0.85rem; color: var(--text-sub); line-height: 1.5; margin-bottom: 16px; }
-        .card-footer { padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.08); display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; color: var(--text-sub); }
-        .btn-sm { min-height: 40px; padding: 8px 16px; border-radius: 8px; background: rgba(236, 72, 153, 0.2); border: 1px solid rgba(236, 72, 153, 0.4); color: var(--pink-bright); font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+        .card-footer { padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.08); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.75rem; color: var(--text-sub); }
+        .card-actions { display: flex; align-items: center; gap: 8px; }
+        .btn-sm { min-height: 40px; padding: 8px 14px; border-radius: 8px; background: rgba(236, 72, 153, 0.2); border: 1px solid rgba(236, 72, 153, 0.4); color: var(--pink-bright); font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 0.775rem; }
+        .btn-gallery { background: rgba(147, 51, 234, 0.22); border-color: rgba(192, 132, 252, 0.45); color: var(--text-main); }
 
         .showcase-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 24px; }
         .media-card { background: var(--bg-card); border: 1px solid var(--border-purple); border-radius: 16px; overflow: hidden; }
@@ -254,12 +256,84 @@
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
         }
 
+        /* Category Scent Preview Gallery Modal */
+        .gallery-modal {
+            display: none;
+            position: fixed;
+            z-index: 90;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 4, 16, 0.92);
+            backdrop-filter: blur(8px);
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .gallery-modal.open { display: flex; }
+        .gallery-box {
+            width: 100%;
+            max-width: 820px;
+            max-height: 86vh;
+            overflow-y: auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border-purple);
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75);
+        }
+        .gallery-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            margin-bottom: 16px;
+        }
+        .gallery-head h3 { font-size: 1.5rem; color: #fff; }
+        .gallery-close {
+            background: rgba(236, 72, 153, 0.18);
+            border: 1px solid rgba(236, 72, 153, 0.4);
+            color: #fff;
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        .gallery-item {
+            background: #180924;
+            border: 1px solid var(--border-purple);
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 155px;
+            object-fit: cover;
+            display: block;
+        }
+        .gallery-item span {
+            display: block;
+            padding: 8px 10px;
+            font-size: 0.75rem;
+            color: var(--text-sub);
+        }
+
         @media (min-width: 640px) {
             .hero-actions { flex-direction: row; max-width: none; }
             .hero-actions .btn-lg { width: auto; }
             .pillars { grid-template-columns: repeat(4, 1fr); }
             .cards-grid, .showcase-grid { grid-template-columns: repeat(2, 1fr); }
             .filter-tabs { flex-wrap: wrap; justify-content: center; }
+            .gallery-grid { grid-template-columns: repeat(3, 1fr); }
         }
         @media (min-width: 768px) {
             .menu-toggle { display: none; }
@@ -301,7 +375,6 @@
                 <a href="#featured-scents">Best Sellers</a>
                 <a href="#showcase">Hair Reels</a>
                 <a href="#policy">Policies</a>
-                <!-- <a href="https://www.instagram.com/omoh22_collections/" target="_blank" rel="noopener noreferrer">Instagram</a> -->
             </nav>
 
             <a href="https://wa.me/2349032069067?text=Hello%20Omoh%20Collections!%20I%20want%20to%20make%20an%20inquiry."
@@ -315,8 +388,6 @@
             <a href="#featured-scents" onclick="toggleMenu()">Best Selling Scents</a>
             <a href="#showcase" onclick="toggleMenu()">Hair Showcase</a>
             <a href="#policy" onclick="toggleMenu()">Home Call Policies</a>
-            <!-- <a href="https://www.instagram.com/omoh22_collections/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i> @omoh22_collections</a>
-            <a href="https://wa.me/2349032069067?text=Hello%20Omoh%20Collections!" target="_blank" rel="noopener noreferrer" style="color: var(--pink-bright);"><i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp</a> -->
         </nav>
     </header>
 
@@ -330,12 +401,6 @@
                 <a href="https://wa.me/2349032069067?text=Hello%20Omoh%20Collections!%20I%20want%20to%20book%20a%20home%20appointment." target="_blank" rel="noopener noreferrer" class="btn-lg btn-gradient">
                     <i class="fa-regular fa-calendar-alt"></i> Book Home Appointment
                 </a>
-                <!-- <a href="https://www.instagram.com/omoh22_collections/" target="_blank" rel="noopener noreferrer" class="btn-lg" style="background: var(--bg-card); border: 1px solid var(--border-purple); color: #fff;">
-                    <i class="fa-brands fa-instagram" style="color: var(--pink-bright);"></i> @omoh22_collections
-                </a>
-                <a href="https://www.facebook.com/omohcollections" target="_blank" rel="noopener noreferrer" class="btn-lg" style="background: var(--bg-card); border: 1px solid var(--border-purple); color: #fff;">
-                    <i class="fa-brands fa-facebook" style="color: var(--pink-bright);"></i> @omoh22_collections
-                </a> -->
             </div>
 
             <div class="pillars">
@@ -514,11 +579,14 @@
                             <span class="card-price font-serif">₦6,500</span>
                         </div>
                         <h3>Signature Body Mists</h3>
-                        <p>Light, sweet, and floral everyday body mists for continuous hydration and scent layer renewal.</p>
+                        <p>Bath & Body Works, Body Fantasies, Candy Breath, Love & Nature, Mystical, Body Philosophy, and Lasgidi Candy Crush mists.</p>
                     </div>
                     <div class="card-footer">
                         <span><i class="fa-solid fa-truck-fast" style="color: var(--pink-bright);"></i> Fast Delivery</span>
-                        <a href="https://wa.me/2349032069067?text=I%20want%20to%20order%20Signature%20Body%20Mists" target="_blank" rel="noopener noreferrer" class="btn-sm">Order <i class="fa-solid fa-bag-shopping"></i></a>
+                        <div class="card-actions">
+                            <button type="button" class="btn-sm btn-gallery" onclick="openCategoryGallery('mists')"><i class="fa-regular fa-images"></i> Photos</button>
+                            <a href="https://wa.me/2349032069067?text=I%20want%20to%20order%20Signature%20Body%20Mists" target="_blank" rel="noopener noreferrer" class="btn-sm">Order <i class="fa-solid fa-bag-shopping"></i></a>
+                        </div>
                     </div>
                 </div>
 
@@ -529,11 +597,14 @@
                             <span class="card-price font-serif">₦12,000</span>
                         </div>
                         <h3>Luxury Bottled Perfumes</h3>
-                        <p>Rich Eau de Parfum sprays crafted with warm vanilla, amber, floral notes, and deep projection.</p>
+                        <p>Dior Sauvage, Versace Eros Flame, Stronger With You, Mousuf, Hilal, Kimirica The Souq, Lavish Harmes, and more EDPs.</p>
                     </div>
                     <div class="card-footer">
                         <span><i class="fa-solid fa-truck-fast" style="color: var(--pink-bright);"></i> Fast Delivery</span>
-                        <a href="https://wa.me/2349032069067?text=I%20want%20to%20order%20Luxury%20Bottled%20Perfumes" target="_blank" rel="noopener noreferrer" class="btn-sm">Order <i class="fa-solid fa-bag-shopping"></i></a>
+                        <div class="card-actions">
+                            <button type="button" class="btn-sm btn-gallery" onclick="openCategoryGallery('perfumes')"><i class="fa-regular fa-images"></i> Photos</button>
+                            <a href="https://wa.me/2349032069067?text=I%20want%20to%20order%20Luxury%20Bottled%20Perfumes" target="_blank" rel="noopener noreferrer" class="btn-sm">Order <i class="fa-solid fa-bag-shopping"></i></a>
+                        </div>
                     </div>
                 </div>
 
@@ -543,12 +614,15 @@
                             <span class="badge">Fragrance</span>
                             <span class="card-price font-serif">₦4,500</span>
                         </div>
-                        <h3>Portable Roll-On Scents</h3>
-                        <p>Handbag-friendly concentrated oil roll-ons for quick pulse-point touch-ups throughout your day.</p>
+                        <h3>Roll-On Scents & Perfume Oils</h3>
+                        <p>Handbag-friendly 6ml oil roll-ons and concentrated perfume oils including Al-Rehab Sultan, Sultan Al Oud, Millionaire, and Al Maqam.</p>
                     </div>
                     <div class="card-footer">
                         <span><i class="fa-solid fa-truck-fast" style="color: var(--pink-bright);"></i> Fast Delivery</span>
-                        <a href="https://wa.me/2349032069067?text=I%20want%20to%20order%20Portable%20Roll-On%20Perfumes" target="_blank" rel="noopener noreferrer" class="btn-sm">Order <i class="fa-solid fa-bag-shopping"></i></a>
+                        <div class="card-actions">
+                            <button type="button" class="btn-sm btn-gallery" onclick="openCategoryGallery('oils')"><i class="fa-regular fa-images"></i> Photos</button>
+                            <a href="https://wa.me/2349032069067?text=I%20want%20to%20order%20Portable%20Roll-On%20Perfumes" target="_blank" rel="noopener noreferrer" class="btn-sm">Order <i class="fa-solid fa-bag-shopping"></i></a>
+                        </div>
                     </div>
                 </div>
 
@@ -559,28 +633,34 @@
                             <span class="card-price font-serif">₦4,500</span>
                         </div>
                         <h3>Refreshing Body Sprays</h3>
-                        <p>Invigorating full-body deodorant sprays to stay crisp and aromatic all day long.</p>
+                        <p>Storm Elixir, Force Collection, Confetti London, Karis Premium, Riggs London, and designer-inspired perfumed sprays.</p>
                     </div>
                     <div class="card-footer">
                         <span><i class="fa-solid fa-truck-fast" style="color: var(--pink-bright);"></i> Fast Delivery</span>
-                        <a href="https://wa.me/2349032069067?text=I%20want%20to%20order%20Refreshing%20Body%20Sprays" target="_blank" rel="noopener noreferrer" class="btn-sm">Order <i class="fa-solid fa-bag-shopping"></i></a>
+                        <div class="card-actions">
+                            <button type="button" class="btn-sm btn-gallery" onclick="openCategoryGallery('sprays')"><i class="fa-regular fa-images"></i> Photos</button>
+                            <a href="https://wa.me/2349032069067?text=I%20want%20to%20order%20Refreshing%20Body%20Sprays" target="_blank" rel="noopener noreferrer" class="btn-sm">Order <i class="fa-solid fa-bag-shopping"></i></a>
+                        </div>
                     </div>
                 </div>
 
-                <div class="card" data-cat="fragrance">
+                <!-- <div class="card" data-cat="fragrance">
                     <div>
                         <div class="card-top">
                             <span class="badge">Fragrance</span>
                             <span class="card-price font-serif">₦5,000</span>
                         </div>
                         <h3>Concentrated Perfume Oils</h3>
-                        <p>Pure, alcohol-free perfume oils designed for deep duration on skin and long scent trails.</p>
+                        <p>Alcohol-free perfume oils and attars—including Black Musk, Al-Rehab blends, and designer-inspired oil vials—for lasting skin projection.</p>
                     </div>
                     <div class="card-footer">
                         <span><i class="fa-solid fa-truck-fast" style="color: var(--pink-bright);"></i> Fast Delivery</span>
-                        <a href="https://wa.me/2349032069067?text=I%20want%20to%20order%20Concentrated%20Perfume%20Oils" target="_blank" rel="noopener noreferrer" class="btn-sm">Order <i class="fa-solid fa-bag-shopping"></i></a>
+                        <div class="card-actions">
+                            <button type="button" class="btn-sm btn-gallery" onclick="openCategoryGallery('oils')"><i class="fa-regular fa-images"></i> Photos</button>
+                            <a href="https://wa.me/2349032069067?text=I%20want%20to%20order%20Concentrated%20Perfume%20Oils" target="_blank" rel="noopener noreferrer" class="btn-sm">Order <i class="fa-solid fa-bag-shopping"></i></a>
+                        </div>
                     </div>
-                </div>
+                </div> -->
             </div>
         </div>
     </section>
@@ -656,6 +736,18 @@
         </div>
     </footer>
 
+    <!-- Category Scent Preview Gallery Modal -->
+    <div id="galleryModal" class="gallery-modal" onclick="closeCategoryGallery()">
+        <div class="gallery-box" onclick="event.stopPropagation()">
+            <div class="gallery-head">
+                <h3 id="galleryTitle">In-Stock Scents</h3>
+                <button type="button" class="gallery-close" aria-label="Close gallery" onclick="closeCategoryGallery()">&times;</button>
+            </div>
+            <p style="font-size: 0.8rem; color: var(--text-sub); margin-bottom: 14px;">Tap any photo to zoom in full-screen.</p>
+            <div id="galleryGrid" class="gallery-grid"></div>
+        </div>
+    </div>
+
     <!-- Image Lightbox Modal Container -->
     <div id="imageModal" class="image-modal" onclick="closeModal()">
         <button type="button" class="image-modal-close" aria-label="Close image preview" onclick="closeModal()">&times;</button>
@@ -664,6 +756,67 @@
 
     <script>
         document.getElementById('yr').textContent = new Date().getFullYear();
+
+        const categoryGalleries = {
+            sprays: {
+                title: 'Refreshing Body Sprays',
+                items: [
+                    { src: 'image/body_sprays/1 (1).jpg', label: 'Storm Elixir Body Sprays' },
+                    { src: 'image/body_sprays/1 (4).jpg', label: 'Force Collection Body Sprays' },
+                    { src: 'image/body_sprays/1 (3).jpg', label: 'Confetti London Body Sprays' },
+                    { src: 'image/body_sprays/1 (2).jpg', label: 'Storm Elixir Lineup' },
+                    { src: 'image/body_sprays/1 (5).jpg', label: 'Designer-Inspired Body Sprays' },
+                    { src: 'image/body_sprays/1 (6).jpg', label: 'Karis All-Day Fresh (3-Pack)' },
+                    { src: 'image/body_sprays/1 (7).jpg', label: 'Karis 48H Active Body Sprays' },
+                    { src: 'image/body_sprays/1 (8).jpg', label: 'Riggs London Body Sprays' }
+                ]
+            },
+            mists: {
+                title: 'Signature Body Mists',
+                items: [
+                    { src: 'image/signature_body_mists/Screenshot_20261128_144411_WhatsApp.jpg', label: 'Bath & Body Works Classics' },
+                    { src: 'image/signature_body_mists/Screenshot_20261128_144433_WhatsApp.jpg', label: 'Bath & Body Works Selection' },
+                    { src: 'image/signature_body_mists/Screenshot_20261128_144427_WhatsApp.jpg', label: 'Bath & Body Works Counter Set' },
+                    { src: 'image/signature_body_mists/Screenshot_20261128_144439_WhatsApp.jpg', label: 'Lasgidi Candy Crush Mist' },
+                    { src: 'image/signature_body_mists/Screenshot_20261128_144447_WhatsApp.jpg', label: 'Body Fantasies Mists' },
+                    { src: 'image/signature_body_mists/Screenshot_20261128_144454_WhatsApp.jpg', label: 'Candy Breath Fragrance Mists' },
+                    { src: 'image/signature_body_mists/Screenshot_20261128_144501_WhatsApp.jpg', label: 'Love & Nature Body Mists' },
+                    { src: 'image/signature_body_mists/Screenshot_20261128_144508_WhatsApp.jpg', label: 'Assorted Shelf Body Mists' },
+                    { src: 'image/signature_body_mists/Screenshot_20261128_144515_WhatsApp.jpg', label: 'Mystical Fragrance Mists' },
+                    { src: 'image/signature_body_mists/Screenshot_20261128_144521_WhatsApp.jpg', label: 'Body Philosophy Mists' }
+                ]
+            },
+            oils: {
+                title: 'Roll-Ons & Concentrated Perfume Oils',
+                items: [
+                    { src: 'image/roll-Ons_&_perfume_oils/Screenshot_20261128_144547_WhatsApp.jpg', label: '6ml Faceted Roller Bottles' },
+                    { src: 'image/roll-Ons_&_perfume_oils/Screenshot_20261128_144554_WhatsApp.jpg', label: 'Millionaire Concentrated Oil' },
+                    { src: 'image/roll-Ons_&_perfume_oils/Screenshot_20261128_144608_WhatsApp.jpg', label: 'Al-Rehab Sultan 6ml Oil' },
+                    { src: 'image/roll-Ons_&_perfume_oils/Screenshot_20261128_144637_WhatsApp.jpg', label: 'Al-Rehab Sultan Al Oud 6ml' },
+                    { src: 'image/roll-Ons_&_perfume_oils/Screenshot_20261128_144630_WhatsApp.jpg', label: 'Black Musk Perfume Oil 6ml' },
+                    { src: 'image/roll-Ons_&_perfume_oils/Screenshot_20261128_144649_WhatsApp.jpg', label: 'Hawza Al Maqam 6ml Roll-On' },
+                    { src: 'image/roll-Ons_&_perfume_oils/Screenshot_20261128_144643_WhatsApp.jpg', label: 'Ornate Gold Oil Bottle' },
+                    { src: 'image/roll-Ons_&_perfume_oils/Screenshot_20261128_144622_WhatsApp.jpg', label: 'Diluted Oil Roll-Ons' },
+                    { src: 'image/roll-Ons_&_perfume_oils/Screenshot_20261128_144614_WhatsApp.jpg', label: 'Assorted Mini Roll-Ons' },
+                    { src: 'image/roll-Ons_&_perfume_oils/Screenshot_20261128_144601_WhatsApp.jpg', label: 'Colorful Designer Roll-Ons' }
+                ]
+            },
+            perfumes: {
+                title: 'Luxury Bottled Perfumes (EDP)',
+                items: [
+                    { src: 'image/perfumes/Screenshot_20261128_144749_WhatsApp.jpg', label: 'Dior Sauvage Parfum' },
+                    { src: 'image/perfumes/Screenshot_20261128_144757_WhatsApp.jpg', label: 'Kimirica The Souq EDP' },
+                    { src: 'image/perfumes/Screenshot_20261128_144812_WhatsApp.jpg', label: 'Versace Eros Flame EDP' },
+                    { src: 'image/perfumes/Screenshot_20261128_144836_WhatsApp.jpg', label: 'Stronger With You Absolutely' },
+                    { src: 'image/perfumes/Screenshot_20261128_144849_WhatsApp.jpg', label: 'Hilal Eau de Parfum' },
+                    { src: 'image/perfumes/Screenshot_20261128_144855_WhatsApp.jpg', label: 'Mousuf Fragrance Avenue EDPs' },
+                    { src: 'image/perfumes/Screenshot_20261128_144830_WhatsApp.jpg', label: 'Lavish Harmes EDP' },
+                    { src: 'image/perfumes/Screenshot_20261128_144843_WhatsApp.jpg', label: 'Designer Perfume Trio' },
+                    { src: 'image/perfumes/Screenshot_20261128_144901_WhatsApp.jpg', label: 'Urban Women Paradise EDP' },
+                    { src: 'image/perfumes/Screenshot_20261128_144824_WhatsApp.jpg', label: 'Mascolino Spray Cologne' }
+                ]
+            }
+        };
 
         function toggleMenu() {
             const drawer = document.getElementById('mobileDrawer');
@@ -700,6 +853,42 @@
             }
         }
 
+        function openCategoryGallery(key) {
+            const data = categoryGalleries[key];
+            if (!data) return;
+
+            const modal = document.getElementById('galleryModal');
+            const title = document.getElementById('galleryTitle');
+            const grid = document.getElementById('galleryGrid');
+
+            title.textContent = data.title;
+            grid.innerHTML = '';
+
+            data.items.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'gallery-item';
+                div.onclick = () => openModal(item.src, item.label);
+
+                const img = document.createElement('img');
+                img.src = item.src;
+                img.alt = item.label;
+                img.loading = 'lazy';
+
+                const caption = document.createElement('span');
+                caption.textContent = item.label;
+
+                div.appendChild(img);
+                div.appendChild(caption);
+                grid.appendChild(div);
+            });
+
+            modal.classList.add('open');
+        }
+
+        function closeCategoryGallery() {
+            document.getElementById('galleryModal').classList.remove('open');
+        }
+
         function openModal(src, alt) {
             const modal = document.getElementById('imageModal');
             const modalImg = document.getElementById('modalImg');
@@ -718,6 +907,7 @@
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape') {
                 closeModal();
+                closeCategoryGallery();
             }
         });
     </script>
