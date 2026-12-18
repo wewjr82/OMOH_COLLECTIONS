@@ -152,7 +152,6 @@
         .tab-btn { background: var(--bg-card); border: 1px solid var(--border-purple); color: var(--text-sub); padding: 10px 18px; border-radius: 9999px; font-size: 0.775rem; text-transform: uppercase; font-weight: 700; white-space: nowrap; cursor: pointer; }
         .tab-btn.active { background: linear-gradient(135deg, #EC4899 0%, #9333EA 100%); color: #fff; border-color: transparent; }
 
-        /* Featured Scents Horizontal Scroll Styling */
         .featured-scents-wrap { margin-top: 28px; text-align: left; }
         .featured-scroll {
             display: flex;
@@ -202,9 +201,13 @@
         .btn-sm { min-height: 40px; padding: 8px 14px; border-radius: 8px; background: rgba(236, 72, 153, 0.2); border: 1px solid rgba(236, 72, 153, 0.4); color: var(--pink-bright); font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 0.775rem; }
         .btn-gallery { background: rgba(147, 51, 234, 0.22); border-color: rgba(192, 132, 252, 0.45); color: var(--text-main); }
 
+        .showcase-controls { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
         .showcase-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 24px; }
         .media-card { background: var(--bg-card); border: 1px solid var(--border-purple); border-radius: 16px; overflow: hidden; }
+        .media-card.extra-reel { display: none; }
+        .showcase-grid.show-all .media-card.extra-reel { display: block; }
         .media-card img, .media-card video { width: 100%; height: 260px; object-fit: cover; display: block; background: #180924; }
+        .media-card img { cursor: pointer; }
         .media-caption { padding: 14px 16px; }
         .media-caption h3 { font-size: 1.25rem; color: #fff; margin-bottom: 4px; }
         .media-caption p { font-size: 0.8rem; color: var(--text-sub); }
@@ -220,7 +223,6 @@
 
         .whatsapp-float { position: fixed; bottom: 16px; right: 16px; z-index: 50; width: 56px; height: 56px; border-radius: 50%; background: #10B981; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; text-decoration: none; box-shadow: 0 10px 25px rgba(0,0,0,0.6); }
 
-        /* Lightbox Modal */
         .image-modal {
             display: none;
             position: fixed;
@@ -256,7 +258,6 @@
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
         }
 
-        /* Category Scent Preview Gallery Modal */
         .gallery-modal {
             display: none;
             position: fixed;
@@ -429,7 +430,7 @@
                 </div>
             </div>
 
-            <!-- Integrated Featured Fragrance Row (Mobile Horizontal Scroll with Zoom Modal) -->
+            <!-- Integrated Featured Fragrance Row -->
             <div class="featured-scents-wrap" id="featured-scents">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
                     <span class="badge"><i class="fa-solid fa-fire"></i> Best Sellers In Stock</span>
@@ -437,7 +438,6 @@
                 </div>
 
                 <div class="featured-scroll">
-                    <!-- Item 1: Lattafa Asad -->
                     <div class="featured-card">
                         <div>
                             <div class="featured-img-box">
@@ -449,7 +449,6 @@
                         <a href="https://wa.me/2349032069067?text=I%20want%20to%20order%20Lattafa%20Asad%20Perfume" target="_blank" rel="noopener noreferrer" class="btn-sm" style="width:100%; justify-content:center;">Order</a>
                     </div>
 
-                    <!-- Item 2: Optimystic Her -->
                     <div class="featured-card">
                         <div>
                             <div class="featured-img-box">
@@ -461,7 +460,6 @@
                         <a href="https://wa.me/2349032069067?text=I%20want%20to%20order%20Optimystic%20Her%20Perfume" target="_blank" rel="noopener noreferrer" class="btn-sm" style="width:100%; justify-content:center;">Order</a>
                     </div>
 
-                    <!-- Item 3: Giorgio Pink / Black -->
                     <div class="featured-card">
                         <div>
                             <div class="featured-img-box">
@@ -473,7 +471,6 @@
                         <a href="https://wa.me/2349032069067?text=I%20want%20to%20order%20Giorgio%20Pink/Black%20Perfume" target="_blank" rel="noopener noreferrer" class="btn-sm" style="width:100%; justify-content:center;">Order</a>
                     </div>
 
-                    <!-- Item 4: Philos Series -->
                     <div class="featured-card">
                         <div>
                             <div class="featured-img-box">
@@ -485,7 +482,6 @@
                         <a href="https://wa.me/2349032069067?text=I%20want%20to%20order%20Philos%20Series%20Perfume" target="_blank" rel="noopener noreferrer" class="btn-sm" style="width:100%; justify-content:center;">Order</a>
                     </div>
 
-                    <!-- Item 5: Atlantis -->
                     <div class="featured-card">
                         <div>
                             <div class="featured-img-box">
@@ -497,7 +493,6 @@
                         <a href="https://wa.me/2349032069067?text=I%20want%20to%20order%20Atlantis%20Perfume" target="_blank" rel="noopener noreferrer" class="btn-sm" style="width:100%; justify-content:center;">Order</a>
                     </div>
 
-                    <!-- Item 6: Tesori d'Oriente -->
                     <div class="featured-card">
                         <div>
                             <div class="featured-img-box">
@@ -643,24 +638,6 @@
                         </div>
                     </div>
                 </div>
-
-                <!-- <div class="card" data-cat="fragrance">
-                    <div>
-                        <div class="card-top">
-                            <span class="badge">Fragrance</span>
-                            <span class="card-price font-serif">₦5,000</span>
-                        </div>
-                        <h3>Concentrated Perfume Oils</h3>
-                        <p>Alcohol-free perfume oils and attars—including Black Musk, Al-Rehab blends, and designer-inspired oil vials—for lasting skin projection.</p>
-                    </div>
-                    <div class="card-footer">
-                        <span><i class="fa-solid fa-truck-fast" style="color: var(--pink-bright);"></i> Fast Delivery</span>
-                        <div class="card-actions">
-                            <button type="button" class="btn-sm btn-gallery" onclick="openCategoryGallery('oils')"><i class="fa-regular fa-images"></i> Photos</button>
-                            <a href="https://wa.me/2349032069067?text=I%20want%20to%20order%20Concentrated%20Perfume%20Oils" target="_blank" rel="noopener noreferrer" class="btn-sm">Order <i class="fa-solid fa-bag-shopping"></i></a>
-                        </div>
-                    </div>
-                </div> -->
             </div>
         </div>
     </section>
@@ -669,39 +646,77 @@
     <section id="showcase" class="section-padding" style="background: rgba(37, 18, 54, 0.35); border-top: 1px solid var(--border-purple);">
         <div class="container">
             <div class="section-header">
-                <span class="badge"><i class="fa-solid fa-film"></i> Selected Hair Preview</span>
-                <h2>Hair & Wig Highlights</h2>
+                <span class="badge"><i class="fa-solid fa-film"></i> Hair & Wig Highlights</span>
+                <h2>Wig Photos & Reels</h2>
                 <p class="section-sub">Tap any video to play on demand so visitors don't burn mobile data automatically.</p>
+
+                <div class="showcase-controls">
+                    <button type="button" class="tab-btn active" onclick="filterShowcase('all', this)">All Media</button>
+                    <button type="button" class="tab-btn" onclick="filterShowcase('photo', this)">Photos</button>
+                    <button type="button" class="tab-btn" onclick="filterShowcase('video', this)">Video Reels (25)</button>
+                    <button type="button" class="btn-sm btn-gallery" id="toggleReelsBtn" onclick="toggleAllReels()">Show All 23 New Reels</button>
+                </div>
             </div>
 
-            <div class="showcase-grid">
-                <div class="media-card">
-                    <img src="image/34726_2_11zon.jpg" alt="Curly dark bob wig look" loading="lazy">
+            <div class="showcase-grid" id="showcaseGrid">
+                <div class="media-card" data-media="photo">
+                    <img src="image/34726_2_11zon.jpg" alt="Curly dark bob wig look" loading="lazy" onclick="openModal(this.src, this.alt)">
                     <div class="media-caption">
                         <h3>Curly Bob Look</h3>
                         <p>Defined curls and clean styling reference.</p>
                     </div>
                 </div>
 
-                <div class="media-card">
-                    <video controls preload="metadata" playsinline>
-                        <source src="vids/34724-compressed.mp4" type="video/mp4">
-                    </video>
+                <div class="media-card" data-media="photo">
+                    <img src="image/IMG-20261217-WA0022.jpg" alt="Warm chestnut wavy lace-front wig" loading="lazy" onclick="openModal(this.src, this.alt)">
                     <div class="media-caption">
-                        <h3>Curled Colored Bundles</h3>
-                        <p>Rich burgundy/red wave & curl texture preview.</p>
+                        <h3>Chestnut Wavy Lace-Front</h3>
+                        <p>Crop screenshot bars before uploading `IMG-20261217-WA0022.jpg`.</p>
                     </div>
                 </div>
 
-                <div class="media-card">
-                    <video controls preload="metadata" playsinline>
-                        <source src="vids/34714-compressed.mp4" type="video/mp4">
-                    </video>
-                    <div class="media-caption">
-                        <h3>Sleek Colored Bob Finish</h3>
-                        <p>Smooth finish and movement check.</p>
-                    </div>
+                <div class="media-card" data-media="video">
+                    <video controls preload="metadata" playsinline><source src="vids/34724-compressed.mp4" type="video/mp4"></video>
+                    <div class="media-caption"><h3>Curled Colored Bundles</h3><p>Rich burgundy/red wave & curl texture preview.</p></div>
                 </div>
+
+                <div class="media-card" data-media="video">
+                    <video controls preload="metadata" playsinline><source src="vids/34714-compressed.mp4" type="video/mp4"></video>
+                    <div class="media-caption"><h3>Sleek Colored Bob Finish</h3><p>Smooth finish and movement check.</p></div>
+                </div>
+
+                <!-- New 23 Reels (first 2 visible by default for fast 3G/4G load; click Show All 23 New Reels to expand) -->
+                <div class="media-card" data-media="video">
+                    <video controls preload="metadata" playsinline><source src="vids/com-vids/VID-20261218-WA0000.mp4" type="video/mp4"></video>
+                    <div class="media-caption"><h3>Honey-Brown Ombre Curly Units</h3><p>Mannequin display alongside matching unit (4s).</p></div>
+                </div>
+
+                <div class="media-card" data-media="video">
+                    <video controls preload="metadata" playsinline><source src="vids/com-vids/Vid-20261218-Wa0001.mp4" type="video/mp4"></video>
+                    <div class="media-caption"><h3>Long Ombre Curly 360° Check</h3><p>Side-by-side comparison of two units (1m 30s).</p></div>
+                </div>
+
+                <div class="media-card extra-reel" data-media="video"><video controls preload="metadata" playsinline><source src="vids/com-vids/VID-20261218-WA0002.mp4" type="video/mp4"></video><div class="media-caption"><h3>Straight Brown/Black Cap Tour</h3><p>Lace closure, combs, and adjustable band.</p></div></div>
+                <div class="media-card extra-reel" data-media="video"><video controls preload="metadata" playsinline><source src="vids/com-vids/VID-20261218-WA0003 - Trim.mp4" type="video/mp4"></video><div class="media-caption"><h3>Kinky / Afro Lace-Fronts</h3><p>Trim final second before publishing.</p></div></div>
+                <div class="media-card extra-reel" data-media="video"><video controls preload="metadata" playsinline><source src="vids/VID-20261218-WA0004.mp4" type="video/mp4"></video><div class="media-caption"><h3>Sleek Black Lace Frontal</h3><p>Length and lace density showcase.</p></div></div>
+                <div class="media-card extra-reel" data-media="video"><video controls preload="metadata" playsinline><source src="vids/com-vids/VID-20261218-WA0005.mp4" type="video/mp4"></video><div class="media-caption"><h3>Burgundy Curled Bob Try-On</h3><p>Voluminous wine-red bob movement.</p></div></div>
+                <div class="media-card extra-reel" data-media="video"><video controls preload="metadata" playsinline><source src="vids/com-vids/VID-20261218-WA0006.mp4" type="video/mp4"></video><div class="media-caption"><h3>Deep-Wave Black Bounce Test</h3><p>Side-by-side bounce and inside cap.</p></div></div>
+                <div class="media-card extra-reel" data-media="video"><video controls preload="metadata" playsinline><source src="vids/com-vids/VID-20261218-WA0007.mp4" type="video/mp4"></video><div class="media-caption"><h3>Honey-Blonde Curled Bob</h3><p>Mannequin styling and comb-out.</p></div></div>
+                <div class="media-card extra-reel" data-media="video"><video controls preload="metadata" playsinline><source src="vids/com-vids/VID-20261218-WA0008.mp4" type="video/mp4"></video><div class="media-caption"><h3>Medium Black Curly 360°</h3><p>Rotation with chin strap on stand.</p></div></div>
+                <div class="media-card extra-reel" data-media="video"><video controls preload="metadata" playsinline><source src="vids/com-vids/VID-20261218-WA0009.mp4" type="video/mp4"></video><div class="media-caption"><h3>Copper/Honey Wavy Curls</h3><p>Long bouncy highlight styling reel.</p></div></div>
+                <div class="media-card extra-reel" data-media="video"><video controls preload="metadata" playsinline><source src="vids/com-vids/VID-20261218-WA0010.mp4" type="video/mp4"></video><div class="media-caption"><h3>Espresso Loose-Wave Bundle</h3><p>Rich dark brown wave showcase.</p></div></div>
+                <div class="media-card extra-reel" data-media="video"><video controls preload="metadata" playsinline><source src="vids/com-vids/VID-20261218-WA0011.mp4" type="video/mp4"></video><div class="media-caption"><h3>Copper Bob Try-On & Cap</h3><p>Bounce check plus inside lace inspection.</p></div></div>
+                <div class="media-card extra-reel" data-media="video"><video controls preload="metadata" playsinline><source src="vids/com-vids/VID-20261218-WA0012.mp4" type="video/mp4"></video><div class="media-caption"><h3>5x5 Flip-Bounce (T1b/27)</h3><p>Honey-blonde cap construction and fit.</p></div></div>
+                <div class="media-card extra-reel" data-media="video"><video controls preload="metadata" playsinline><source src="vids/com-vids/VID-20261218-WA0013.mp4" type="video/mp4"></video><div class="media-caption"><h3>OUDIS 5x5 Layered #4</h3><p>Dark brown curls and inside lace.</p></div></div>
+                <div class="media-card extra-reel" data-media="video"><video controls preload="metadata" playsinline><source src="vids/com-vids/VID-20261218-WA0014.mp4" type="video/mp4"></video><div class="media-caption"><h3>Jet-Black Curled Bob Pair</h3><p>Comparing lace and curl tightness.</p></div></div>
+                <div class="media-card extra-reel" data-media="video"><video controls preload="metadata" playsinline><source src="vids/com-vids/VID-20261218-WA0015 - Trim.mp4" type="video/mp4"></video><div class="media-caption"><h3>Big Black Afro Mannequin</h3><p>Trim final seconds before publishing.</p></div></div>
+                <div class="media-card extra-reel" data-media="video"><video controls preload="metadata" playsinline><source src="vids/com-vids/VID-20261218-WA0016.mp4" type="video/mp4"></video><div class="media-caption"><h3>Medium Curly Cap & Band</h3><p>Adjustable band and lace review.</p></div></div>
+                <div class="media-card extra-reel" data-media="video"><video controls preload="metadata" playsinline><source src="vids/com-vids/VID-20261218-WA0017.mp4" type="video/mp4"></video><div class="media-caption"><h3>Deep/Water-Wave Comparison</h3><p>Side-by-side cap and bounce check.</p></div></div>
+                <div class="media-card extra-reel" data-media="video"><video controls preload="metadata" playsinline><source src="vids/com-vids/VID-20261218-WA0018.mp4" type="video/mp4"></video><div class="media-caption"><h3>Caramel-Highlighted Straight</h3><p>Rotated and brushed front-to-back.</p></div></div>
+                <div class="media-card extra-reel" data-media="video"><video controls preload="metadata" playsinline><source src="vids/com-vids/VID-20261218-WA0019.mp4" type="video/mp4"></video><div class="media-caption"><h3>Crimped / Deep-Wave Pair</h3><p>Stand view plus inside-out lace check.</p></div></div>
+                <div class="media-card extra-reel" data-media="video"><video controls preload="metadata" playsinline><source src="vids/com-vids/VID-20261218-WA0020.mp4" type="video/mp4"></video><div class="media-caption"><h3>Chocolate/Caramel Ombre Pair</h3><p>Curl bounce, lace cap, and elastic band.</p></div></div>
+                <div class="media-card extra-reel" data-media="video"><video controls preload="metadata" playsinline><source src="vids/com-vids/VID-20261218-WA0022.mp4" type="video/mp4"></video><div class="media-caption"><h3>Sleek Black Wavy Brush-Out</h3><p>Soft wave texture and hairline check.</p></div></div>
+                <div class="media-card extra-reel" data-media="video"><video controls preload="metadata" playsinline><source src="vids/com-vids/VID-20261218-WA0021.mp4" type="video/mp4"></video><div class="media-caption"><h3>Copper/Ginger Curl Inspection</h3><p>Inside-out HD lace and sculpted curls.</p></div></div>
             </div>
 
             <div class="ig-banner">
@@ -732,7 +747,7 @@
 
     <footer style="padding: 24px 0; text-align: center; font-size: 0.775rem; color: var(--text-sub); border-top: 1px solid var(--border-purple);">
         <div class="container">
-            <p>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Omoh Collections All Rights Reserved</p>
+            <p>Copyright &copy; <span id="yr"></span> Omoh Collections All Rights Reserved</p>
         </div>
     </footer>
 
@@ -756,9 +771,7 @@
 
     <script>
         const yrEl = document.getElementById('yr');
-        if (yrEl) {
-            yrEl.textContent = new Date().getFullYear();
-        }
+        if (yrEl) yrEl.textContent = new Date().getFullYear();
 
         const categoryGalleries = {
             sprays: {
@@ -825,35 +838,43 @@
             const drawer = document.getElementById('mobileDrawer');
             const icon = document.getElementById('menu-icon');
             drawer.classList.toggle('open');
-            if (drawer.classList.contains('open')) {
-                icon.className = 'fa-solid fa-xmark';
-            } else {
-                icon.className = 'fa-solid fa-bars';
-            }
+            icon.className = drawer.classList.contains('open') ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
         }
 
         function filterCategory(category, element) {
-            const buttons = document.querySelectorAll('.tab-btn');
-            buttons.forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
             element.classList.add('active');
 
-            const cards = document.querySelectorAll('.card');
-            cards.forEach(card => {
-                if (category === 'all' || card.getAttribute('data-cat') === category) {
-                    card.style.display = 'flex';
-                } else {
-                    card.style.display = 'none';
-                }
+            document.querySelectorAll('#catalog-grid .card').forEach(card => {
+                card.style.display = (category === 'all' || card.getAttribute('data-cat') === category) ? 'flex' : 'none';
             });
 
             const featuredRow = document.getElementById('featured-scents');
             if (featuredRow) {
-                if (category === 'all' || category === 'fragrance') {
-                    featuredRow.style.display = 'block';
-                } else {
-                    featuredRow.style.display = 'none';
-                }
+                featuredRow.style.display = (category === 'all' || category === 'fragrance') ? 'block' : 'none';
             }
+        }
+
+        function filterShowcase(type, element) {
+            const buttons = element.parentElement.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            element.classList.add('active');
+
+            const grid = document.getElementById('showcaseGrid');
+            if (type === 'video') grid.classList.add('show-all');
+
+            document.querySelectorAll('#showcaseGrid .media-card').forEach(card => {
+                card.style.display = (type === 'all' || card.getAttribute('data-media') === type) ? '' : 'none';
+            });
+        }
+
+        function toggleAllReels() {
+            const grid = document.getElementById('showcaseGrid');
+            const btn = document.getElementById('toggleReelsBtn');
+            const expanded = grid.classList.toggle('show-all');
+            btn.innerHTML = expanded
+                ? '<i class="fa-regular fa-eye-slash"></i> Collapse Reels'
+                : '<i class="fa-regular fa-images"></i> Show All 23 New Reels';
         }
 
         function openCategoryGallery(key) {
